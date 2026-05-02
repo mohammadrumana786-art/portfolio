@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumana - Digital Marketing Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .highlight-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.1s; }
+        .skill-card:nth-child(2) { animation-delay: 0.2s; }
+        .skill-card:nth-child(3) { animation-delay: 0.3s; }
+        .skill-card:nth-child(4) { animation-delay: 0.4s; }
+        .skill-card:nth-child(5) { animation-delay: 0.5s; }
+        .skill-card:nth-child(6) { animation-delay: 0.6s; }
+        .skill-card:nth-child(7) { animation-delay: 0.7s; }
+        .skill-card:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        #projects {
+            background: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem;
+            min-height: 120px;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .project-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-objective {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-description {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            color: var(--primary);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #contact h2 {
+            color: white;
+        }
+
+        #contact h2::after {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 3rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            nav {
+                display: none;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Rumana</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Digital Marketing Strategist</h1>
+            <p>Combining engineering discipline with creative storytelling to build meaningful campaigns that connect with audiences and drive results.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>From Engineering to Digital Marketing</h3>
+                    <p>I come from an engineering background, and after graduating, I spent a few years preparing for competitive exams. That phase helped me build strong discipline, consistency, and the ability to stay focused even without immediate results.</p>
+                    <p>Over time, I realized I enjoy creativity, storytelling, and understanding how people think—this led me to explore digital marketing. I've now transitioned into this field, where I combine my analytical thinking with creative ideas to build meaningful campaigns and strategies.</p>
+                    <p>Based in Hyderabad, I'm still growing, but I approach every project with sincerity and a strong willingness to learn.</p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-box">
+                        <strong>🎯 Approach</strong>
+                        Analytical + Creative
+                    </div>
+                    <div class="highlight-box">
+                        <strong>💪 Strength</strong>
+                        Discipline & Consistency
+                    </div>
+                    <div class="highlight-box">
+                        <strong>🚀 Focus</strong>
+                        Meaningful Campaigns
+                    </div>
+                    <div class="highlight-box">
+                        <strong>📍 Location</strong>
+                        Hyderabad, India
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Core Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Content Creation</h3>
+                    <p>Creating authentic content that resonates with real audience needs through blogs, captions, and brand messaging.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Social Media Strategy</h3>
+                    <p>Planning and executing platform-specific strategies across Instagram, Facebook, and other social channels.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>SEO & Optimization</h3>
+                    <p>Keyword research, content optimization, and website auditing for improved search visibility and UX.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Paid Advertising</h3>
+                    <p>Running and planning campaigns on Meta platforms and YouTube with strategic targeting and optimization.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Analytics & Data</h3>
+                    <p>Google Analytics 4 expertise for tracking user behavior, identifying trends, and making data-driven decisions.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Campaign Strategy</h3>
+                    <p>360° campaign planning from competitor analysis to execution across multiple channels and touchpoints.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Brand Positioning</h3>
+                    <p>Developing clear, compelling brand narratives and positioning that align with target audiences.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Market Research</h3>
+                    <p>Competitor analysis, audience research, and digital audits to inform strategic decision-making.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>HOCCO Ice Cream</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Brand Launch</div>
+                        <div class="project-description">
+                            Created a complete digital presence for a new health-conscious ice cream brand. Developed website concept, positioned the new "Wellness Kulfi Pops" product, and crafted brand storytelling aligned with modern consumer trends.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Website Design</span>
+                            <span class="tool-badge">Brand Positioning</span>
+                            <span class="tool-badge">Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Yes Madam Spa</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Service Launch</div>
+                        <div class="project-description">
+                            Planned the launch strategy for prenatal & postnatal spa services targeting new and expecting mothers in Hyderabad. Focused on trust, safety, and convenience messaging for a niche audience segment.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Audience Research</span>
+                            <span class="tool-badge">Messaging</span>
+                            <span class="tool-badge">Strategy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>SUGAR Cosmetics</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Social Campaign</div>
+                        <div class="project-description">
+                            Created "Unleash Your Glow" campaign concept with platform-specific content strategy and influencer collaboration suggestions. Maintained bold, confident brand tone across all touchpoints.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Social Strategy</span>
+                            <span class="tool-badge">Content Planning</span>
+                            <span class="tool-badge">Influencer Strategy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Google Merchandise</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Data Analysis</div>
+                        <div class="project-description">
+                            Analyzed GA4 data to identify engagement issues in bags category. Created dedicated website section with improved product presentation and navigation based on user journey insights.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">GA4 Analysis</span>
+                            <span class="tool-badge">UX Optimization</span>
+                            <span class="tool-badge">User Research</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Arun Ice Cream</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">360° Campaign</div>
+                        <div class="project-description">
+                            "Scoop Your Vibe, Taste Your Mood" – Complete digital marketing strategy including brand analysis, digital audit, ORM, remarketing, paid ads, social media, and YouTube strategy from scratch.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Strategy</span>
+                            <span class="tool-badge">Competitor Analysis</span>
+                            <span class="tool-badge">Campaign Planning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Travel for Taste</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Content Website</div>
+                        <div class="project-description">
+                            Built a niche website connecting travel with local food experiences. Published SEO-friendly blogs on Telangana and Tamil Nadu cuisines focusing on storytelling and search optimization.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Content Writing</span>
+                            <span class="tool-badge">SEO</span>
+                            <span class="tool-badge">Niche Positioning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>WOW! Momo</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Campaign Concept</div>
+                        <div class="project-description">
+                            "WowCleanPromise" campaign addressing customer concerns about hygiene and food safety. Developed trust-based messaging and brand reassurance strategy relevant to current consumer concerns.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Campaign Concept</span>
+                            <span class="tool-badge">Messaging</span>
+                            <span class="tool-badge">Trust Building</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Spotify x District</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Collaboration</div>
+                        <div class="project-description">
+                            Proposed brand collaboration to improve user engagement through real-world experiences. Designed in-app concert discovery concept with premium member offers and exclusive benefits.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Partnership Strategy</span>
+                            <span class="tool-badge">Innovation</span>
+                            <span class="tool-badge">UX Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Blinkit Case Study</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Case Study</div>
+                        <div class="project-description">
+                            "10-Minute Ambulance" concept extending quick-commerce into emergency services. Leveraged hyperlocal delivery strength with app integration and hospital partnership suggestions.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Problem Solving</span>
+                            <span class="tool-badge">Innovation</span>
+                            <span class="tool-badge">Strategy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Amul</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Campaign Strategy</div>
+                        <div class="project-description">
+                            Planned strategy to increase online sales by 20% with influencer and chef collaborations. Included ORM and social media strategy focused on authentic, audience-centric content.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Influencer Strategy</span>
+                            <span class="tool-badge">Social Media</span>
+                            <span class="tool-badge">ORM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Bionutrica</h3>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-objective">Digital Audit</div>
+                        <div class="project-description">
+                            Comprehensive website and Instagram audits with competitor analysis. Identified key gaps and provided strategic recommendations for improved digital presence.
+                        </div>
+                        <div class="project-tools">
+                            <span class="tool-badge">Website Audit</span>
+                            <span class="tool-badge">Social Audit</span>
+                            <span class="tool-badge">Competitive Analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    I'm always interested in hearing about new projects and opportunities. Feel free to reach out!
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="icon">✉️</span>
+                        <a href="mailto:mohammadrumana786@gmail.com">mohammadrumana786@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📱</span>
+                        <a href="tel:+918096708941">+91 8096708941</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <span>Hyderabad, Telangana</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rumana | Digital Marketing Portfolio</p>
+        </div>
+    </footer>
+</body>
+</html>
